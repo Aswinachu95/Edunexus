@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Events</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#dfe9f3,#ffffff);
+}
+
+.page{
+min-height:100vh;
+padding:40px;
+}
+
+.title{
+text-align:center;
+margin-bottom:30px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+}
+
+.event-card{
+background:white;
+padding:25px;
+margin-bottom:20px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.12);
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.event-card h2{
+margin-bottom:5px;
+}
+
+.event-date{
+color:#555;
+}
+
+.actions{
+margin-top:10px;
+}
+
+.edit-btn{
+padding:8px 14px;
+margin-right:8px;
+background:#2196F3;
+color:white;
+text-decoration:none;
+border-radius:6px;
+font-size:14px;
+}
+
+.delete-btn{
+padding:8px 14px;
+background:#f44336;
+color:white;
+text-decoration:none;
+border-radius:6px;
+font-size:14px;
+}
+
+.empty-box{
+text-align:center;
+padding:40px;
+background:white;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.empty-box p{
+color:gray;
+}
+
+</style>
+
+</head>
+
+<body>
+
+{% include "components/teacher_navbar.html" %}
+
+<div class="page">
+
+<h1 class="title">Manage Events</h1>
+
+<div class="container">
+
+{% for event in events %}
+
+<div class="event-card">
+
+<h2>{{ event.title }}</h2>
+
+<p class="event-date">
+<strong>Date:</strong> {{ event.date }}
+</p>
+
+<div class="actions">
+
+<a href="{% url 'teachers:edit_event' event.id %}" class="edit-btn">
+Edit
+</a>
+
+<a href="{% url 'teachers:delete_event' event.id %}" class="delete-btn">
+Delete
+</a>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="empty-box">
+
+<p>No events available</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>

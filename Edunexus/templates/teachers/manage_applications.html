@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edunexus</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+}
+
+.page{
+    min-height:100vh;
+    padding:40px;
+    background:linear-gradient(135deg,#dfe9f3,#ffffff);
+}
+
+.title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.meta{
+    margin-bottom:10px;
+    color:#555;
+}
+
+.app-count{
+    font-weight:600;
+    margin-bottom:15px;
+}
+
+.view-btn{
+    display:inline-block;
+    padding:8px 14px;
+    background:#2196F3;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+    font-size:14px;
+}
+
+.view-btn:hover{
+    opacity:0.9;
+}
+
+.empty{
+    text-align:center;
+    padding:40px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    color:gray;
+}
+
+.back{
+    display:block;
+    text-align:center;
+    margin-top:25px;
+    text-decoration:none;
+    color:#333;
+}
+
+</style>
+
+</head>
+
+<body>
+{% include "components/teacher_navbar.html" %}
+
+<div class="page">
+
+<h1 class="title">Manage Job Applications</h1>
+
+<div class="container">
+
+{% for job in jobs %}
+
+<div class="card">
+
+<h3>{{ job.company_name }}</h3>
+
+<p class="meta">
+<b>Role:</b> {{ job.role }}
+</p>
+
+<p class="app-count">
+{{ job.application_count }} students applied
+</p>
+
+<a href="{% url 'teachers:view_applications' job.id %}" class="view-btn">
+View Applications
+</a>
+
+</div>
+
+{% empty %}
+
+<div class="empty">
+No job applications available
+</div>
+
+{% endfor %}
+
+</div>
+
+<a href="{% url 'teachers:teacher_dashboard' %}" class="back">
+Back to Dashboard
+</a>
+
+</div>
+
+</body>
+</html>

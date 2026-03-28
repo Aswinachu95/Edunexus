@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Edunexus</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+}
+
+.page{
+min-height:100vh;
+padding:40px;
+background:linear-gradient(135deg,#dfe9f3,#ffffff);
+}
+
+.title{
+text-align:center;
+margin-bottom:30px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:15px;
+border-radius:12px;
+box-shadow:0 6px 18px rgba(0,0,0,0.1);
+}
+
+.student{
+font-size:18px;
+font-weight:600;
+margin-bottom:8px;
+}
+
+.meta{
+color:#555;
+margin-bottom:5px;
+}
+
+.status{
+font-weight:bold;
+}
+
+.placed{
+color:#4CAF50;
+}
+
+.notplaced{
+color:#f44336;
+}
+
+.empty{
+text-align:center;
+padding:30px;
+background:white;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+color:gray;
+}
+
+</style>
+</head>
+
+<body>
+{% include "components/teacher_navbar.html" %}
+
+<div class="page">
+
+<h1 class="title">Student Placements</h1>
+
+<div class="container">
+
+{% if placements %}
+
+{% for p in placements %}
+
+<div style="
+background:white;
+padding:20px;
+margin-bottom:15px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+">
+
+<h3>{{ p.student.user.username }}</h3>
+
+<p>
+<strong>Company:</strong>
+{% if p.job %}
+{{ p.job.company_name }}
+{% else %}
+{{ p.alumni_job.company_name }}
+{% endif %}
+</p>
+
+<p>
+<strong>Role:</strong>
+{% if p.job %}
+{{ p.job.role }}
+{% else %}
+{{ p.alumni_job.role }}
+{% endif %}
+</p>
+
+<p>
+<strong>Status:</strong>
+<span style="color:red;font-weight:bold;">
+{{ p.status }}
+</span>
+</p>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<p>No placement data available</p>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>

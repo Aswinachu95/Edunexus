@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edunexus</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#f5f7fb;
+}
+
+/* NAVBAR */
+
+.navbar{
+background: linear-gradient(135deg, #e600ff, #9900cc);
+color:white;
+padding: 10px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.logout{
+background:#f44336;
+border:none;
+padding:8px 14px;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* LAYOUT */
+
+.container{
+display:flex;
+min-height:calc(100vh - 60px);
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:240px;
+background:white;
+box-shadow:2px 0 8px rgba(0,0,0,0.08);
+padding-top:20px;
+transition:0.3s;
+}
+
+.sidebar a{
+display:block;
+padding:14px 25px;
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+.sidebar a:hover{
+background:#eef1ff;
+}
+
+/* MAIN */
+
+.main{
+flex:1;
+padding:30px;
+}
+
+/* PROFILE */
+
+.profile{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+margin-bottom:25px;
+}
+
+.profile-row{
+display:flex;
+justify-content:space-between;
+padding:6px 0;
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+margin-bottom:25px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card h3{
+margin:0;
+font-size:16px;
+color:#777;
+}
+
+.card p{
+font-size:26px;
+font-weight:bold;
+margin-top:10px;
+color:#1a237e;
+}
+
+/* ACTIONS */
+
+.actions{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.btn{
+display:block;
+padding:10px;
+margin-top:10px;
+text-align:center;
+border-radius:6px;
+text-decoration:none;
+color:white;
+font-weight:500;
+}
+
+.job{ background:#4CAF50; }
+.event{ background:#2196F3; }
+.notify{ background:#FF9800; }
+.track{ background:#9C27B0; }
+
+/* MESSAGE */
+
+.message{
+padding:10px;
+margin:15px 30px;
+background:#f8d7da;
+color:#721c24;
+border-radius:5px;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+/* TABLET */
+@media (max-width:992px){
+.cards{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+/* MOBILE */
+@media (max-width:768px){
+
+.container{
+flex-direction:column;
+}
+
+/* Sidebar becomes top scroll menu */
+.sidebar{
+width:100%;
+display:flex;
+overflow-x:auto;
+white-space:nowrap;
+}
+
+.sidebar a{
+display:inline-block;
+padding:12px 15px;
+}
+
+/* Profile stack */
+.profile-row{
+flex-direction:column;
+gap:3px;
+}
+
+/* Cards single column */
+.cards{
+grid-template-columns:1fr;
+}
+
+.main{
+padding:20px;
+}
+
+}
+
+/* SMALL MOBILE */
+@media (max-width:480px){
+
+.navbar{
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
+}
+
+.logout{
+width:100%;
+}
+
+.message{
+margin:10px;
+}
+
+}
+
+</style>
+
+<script>
+function logout(){
+window.location.href = "{% url 'teachers:teacher_logout' %}";
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<h2>EduNexus Faculty Portal</h2>
+
+<div>
+Welcome, {{ teacher.user.username }}
+<button class="logout" onclick="logout()">Logout</button>
+</div>
+
+</div>
+
+{% if messages %}
+{% for message in messages %}
+<div class="message">
+{{ message }}
+</div>
+{% endfor %}
+{% endif %}
+
+<div class="container">
+
+<div class="sidebar">
+
+{% if teacher.is_placement_officer %}
+<a href="{% url 'teachers:add_job' %}">Post Job Opening</a>
+<a href="{% url 'teachers:approve_alumni_jobs' %}">Approve Alumni Jobs</a>
+{% endif %}
+
+<a href="{% url 'teachers:manage_applications' %}">Manage Job Applications</a>
+<a href="{% url 'teachers:add_event' %}">Upload Event Poster</a>
+<a href="{% url 'teachers:manage_events' %}">Manage Events</a>
+<a href="{% url 'teachers:view_event_registrations' %}">Event Registrations</a>
+<a href="{% url 'teachers:view_placements' %}">View Student Placements</a>
+<a href="{% url 'teachers:add_announcement' %}">Official Announcements</a>
+<a href="{% url 'teachers:manage_announcements' %}">Manage Announcements</a>
+<a href="{% url 'teachers:view_achievements' %}">View Student Achievements</a>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="profile">
+
+<h3>Faculty Profile</h3>
+
+<div class="profile-row">
+<span>Teacher Number</span>
+<span>{{ teacher.teacher_number }}</span>
+</div>
+
+<div class="profile-row">
+<span>Department</span>
+<span>{{ teacher.department.name }}</span>
+</div>
+
+<div class="profile-row">
+<span>Email</span>
+<span>{{ teacher.user.email }}</span>
+</div>
+
+<div class="profile-row">
+<span>Phone</span>
+<span>{{ teacher.phone_number }}</span>
+</div>
+
+<div class="profile-row">
+<span>Role</span>
+<span>
+{% if teacher.is_placement_officer %}
+Placement Officer
+{% else %}
+Faculty
+{% endif %}
+</span>
+</div>
+
+</div>
+
+<div class="actions">
+
+<h3>Faculty Actions</h3>
+
+{% if teacher.is_placement_officer %}
+<a href="{% url 'teachers:add_job' %}" class="btn job">Post Job Opening</a>
+{% endif %}
+
+<a href="{% url 'teachers:add_event' %}" class="btn event">Upload Event Poster</a>
+<a href="#" class="btn notify">Post Placement Notification</a>
+<a href="{% url 'teachers:view_placements' %}" class="btn track">View Student Placements</a>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edunexus</title>
+</head>
+<body>
+    <div class="navbar">
+
+<h2>EduNexus Faculty Portal</h2>
+
+<!-- HAMBURGER -->
+<div class="hamburger" onclick="toggleMenu()">☰</div>
+
+<!-- NAV LINKS -->
+<div class="nav-links" id="navMenu">
+
+<a href="{% url 'teachers:teacher_dashboard' %}">Dashboard</a>
+
+{% if teacher.is_placement_officer %}
+<a href="{% url 'teachers:add_job' %}">Post Job</a>
+<a href="{% url 'teachers:approve_alumni_jobs' %}">Approve Jobs</a>
+{% endif %}
+
+<a href="{% url 'teachers:manage_applications' %}">Applications</a>
+<a href="{% url 'teachers:view_placements' %}">Placements</a>
+<a href="{% url 'teachers:manage_events' %}">Events</a>
+
+</div>
+
+<!-- RIGHT -->
+<div class="nav-right">
+<span>Welcome, {{ request.user.username }}</span>
+
+<a href="{% url 'teachers:teacher_logout' %}">
+<button class="logout">Logout</button>
+</a>
+</div>
+
+</div>
+
+<style>
+
+.navbar{
+background: linear-gradient(135deg,#e600ff,#9900cc);
+color:white;
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+flex-wrap:wrap;
+}
+
+.navbar h2{
+margin:0;
+font-weight:500;
+}
+
+/* HAMBURGER */
+.hamburger{
+display:none;
+font-size:24px;
+cursor:pointer;
+}
+
+/* NAV LINKS */
+.nav-links{
+display:flex;
+gap:25px;
+align-items:center;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+font-size:14px;
+font-weight:500;
+transition:0.2s;
+}
+
+.nav-links a:hover{
+opacity:0.8;
+padding-bottom:2px;
+}
+
+/* RIGHT */
+.nav-right{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+/* LOGOUT */
+.logout{
+background:#ff5722;
+border:none;
+padding:8px 14px;
+color:white;
+border-radius:5px;
+cursor:pointer;
+font-size:14px;
+}
+
+.logout:hover{
+background:#e64a19;
+}
+
+/* ---------------- MOBILE ---------------- */
+
+@media (max-width:768px){
+
+.hamburger{
+display:block;
+}
+
+/* hide menu */
+.nav-links{
+display:none;
+flex-direction:column;
+width:100%;
+background: linear-gradient(135deg,#e600ff,#9900cc);
+margin-top:10px;
+padding:10px 0;
+border-radius:8px;
+}
+
+/* active menu */
+.nav-links.active{
+display:flex;
+}
+
+.nav-links a{
+padding:10px 20px;
+width:100%;
+}
+
+.nav-right{
+width:100%;
+justify-content:space-between;
+margin-top:10px;
+}
+
+}
+
+</style>
+
+<script>
+function toggleMenu(){
+document.getElementById("navMenu").classList.toggle("active");
+}
+</script>
+</body>
+</html>

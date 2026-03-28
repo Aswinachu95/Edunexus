@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edunexus</title>
+
+<script>
+function toggleExpired() {
+
+    var section = document.getElementById("expiredJobs");
+
+    if(section.style.display === "none"){
+        section.style.display = "block";
+    }
+    else{
+        section.style.display = "none";
+    }
+}
+</script>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#dfe9f3,#ffffff);
+margin:0;
+}
+
+.container{
+padding:40px;
+}
+
+.job-card{
+
+background:white;
+padding:20px;
+margin-bottom:15px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+
+}
+
+.apply-btn{
+
+padding:8px 12px;
+background:#28a745;
+color:white;
+text-decoration:none;
+border-radius:5px;
+
+}
+
+.source{
+
+font-size:13px;
+color:#888;
+margin-bottom:5px;
+
+}
+
+.expired-card{
+
+background:#f5f5f5;
+padding:20px;
+margin-bottom:15px;
+border-radius:8px;
+border-left:5px solid red;
+
+}
+
+</style>
+
+</head>
+
+<body>
+{% include "components/student_navbar.html" %}
+<div class="container">
+
+<h2 style="text-align:center;margin-bottom:30px;">
+Available Job Openings
+</h2>
+
+
+<!-- ===================== -->
+<!-- ACTIVE JOBS -->
+<!-- ===================== -->
+
+<h3>Active Job Openings</h3>
+
+
+<!-- TEACHER JOBS -->
+
+{% for job in teacher_jobs %}
+
+<div class="job-card">
+
+<div class="source">
+Posted By: Placement Cell
+</div>
+
+<h3>{{ job.company_name }}</h3>
+
+<p><b>Role:</b> {{ job.role }}</p>
+<p><b>Location:</b> {{ job.location }}</p>
+<p><b>Salary:</b> {{ job.salary }}</p>
+<p><b>Deadline:</b> {{ job.deadline }}</p>
+
+<p>
+<b>Registration Link:</b>
+<a href="{{ job.url }}">Apply Now</a>
+</p>
+
+<a href="{% url 'students:apply_teacher_job' job.id %}" class="apply-btn">
+Apply
+</a>
+
+</div>
+
+{% empty %}
+
+<p>No placement cell jobs available.</p>
+
+{% endfor %}
+
+<!-- ALUMNI JOBS -->
+
+<h3>Alumni Job Opportunities</h3>
+
+{% for job in alumni_jobs %}
+
+<div class="job-card">
+
+<div class="source">
+Posted By: Alumni
+</div>
+
+<h3>{{ job.company_name }}</h3>
+
+<p><b>Role:</b> {{ job.role }}</p>
+<p><b>Location:</b> {{ job.location }}</p>
+<p><b>Salary:</b> {{ job.salary }}</p>
+<p><b>Deadline:</b> {{ job.deadline }}</p>
+
+<p>
+<b>Registration Link:</b>
+<a href="{{ job.url }}">Apply Now</a>
+</p>
+
+<a href="{% url 'students:apply_alumni_job' job.id %}" class="apply-btn">
+Apply
+</a>
+
+</div>
+
+{% empty %}
+
+<p>No alumni jobs available.</p>
+
+{% endfor %}
+
+
+
+<!-- ===================== -->
+<!-- EXPIRED JOB BUTTON -->
+<!-- ===================== -->
+
+<button onclick="toggleExpired()" style="
+margin-top:30px;
+padding:10px 15px;
+background:#444;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;">
+
+Expired Job Offers
+
+</button>
+
+
+
+<!-- ===================== -->
+<!-- EXPIRED JOBS -->
+<!-- ===================== -->
+
+<div id="expiredJobs" style="display:none;margin-top:20px;">
+
+<h3>Expired Job Offers</h3>
+
+
+{% for job in expired_jobs %}
+
+<div class="expired-card">
+
+<h3>{{ job.company_name }}</h3>
+
+<p><b>Role:</b> {{ job.role }}</p>
+<p><b>Location:</b> {{ job.location }}</p>
+<p><b>Salary:</b> {{ job.salary }}</p>
+<p><b>Deadline:</b> {{ job.deadline }}</p>
+
+<button disabled style="
+padding:8px 12px;
+background:red;
+color:white;
+border:none;
+border-radius:5px;">
+
+Closed
+
+</button>
+
+</div>
+
+{% empty %}
+
+<p>No expired jobs.</p>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>

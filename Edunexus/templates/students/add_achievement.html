@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edunexus</title>
+
+<style>
+
+/* GLOBAL */
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#dfe9f3,#ffffff);
+}
+
+/* PAGE */
+
+.page{
+min-height:100vh;
+padding:40px;
+}
+
+/* TITLE */
+
+.title{
+text-align:center;
+margin-bottom:30px;
+}
+
+/* CARD */
+
+.card{
+max-width:700px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* FORM */
+
+label{
+font-weight:bold;
+display:block;
+margin-bottom:6px;
+}
+
+input{
+width:100%;
+padding:10px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+margin-bottom:20px;
+}
+
+/* FILE INPUT */
+
+input[type="file"]{
+padding:8px;
+}
+
+/* BUTTON */
+
+.btn{
+width:100%;
+padding:12px;
+background:linear-gradient(135deg,#e600ff,#9900cc);
+color:white;
+border:none;
+border-radius:8px;
+font-size:15px;
+cursor:pointer;
+}
+
+/* BACK LINK */
+
+.back{
+display:block;
+text-align:center;
+margin-top:15px;
+text-decoration:none;
+color:#333;
+}
+
+</style>
+
+</head>
+
+<body>
+
+{% include "components/student_navbar.html" %}
+
+<div class="page">
+
+<h1 class="title">Add Achievement</h1>
+
+<div class="card">
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<label>Title</label>
+{{ form.title }}
+
+<label>Upload Image</label>
+{{ form.image }}
+
+<label>Achievement URL</label>
+{{ form.url }}
+
+<button type="submit" class="btn">
+Submit Achievement
+</button>
+
+</form>
+
+<a href="{% url 'students:student_dashboard' %}" class="back">
+Back to Dashboard
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

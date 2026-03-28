@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edunexus</title>
+</head>
+<body>
+    {% include "components/student_navbar.html" %}
+
+<div style="
+min-height:100vh;
+padding:40px;
+background:linear-gradient(135deg,#dfe9f3,#ffffff);
+font-family:Arial;">
+
+<h1 style="
+text-align:center;
+margin-bottom:30px;">
+My Achievements
+</h1>
+
+<div style="
+max-width:900px;
+margin:auto;">
+
+{% if achievements %}
+
+{% for a in achievements %}
+
+<div style="
+background:white;
+padding:25px;
+margin-bottom:20px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.12);
+display:flex;
+gap:20px;
+align-items:center;
+">
+
+<!-- IMAGE -->
+{% if a.image %}
+<img src="{{ a.image.url }}" style="
+width:200px;
+height:150px;
+object-fit:cover;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+">
+{% endif %}
+
+<!-- CONTENT -->
+<div style="flex:1;">
+
+<h2 style="margin-bottom:10px;">
+{{ a.title }}
+</h2>
+
+{% if a.url %}
+<p style="margin-bottom:30px;">
+<strong>Link:</strong>
+<a href="{{ a.url }}" target="_blank" style="text-decoration:none;color:#2196F3;">
+View Achievement
+</a>
+</p>
+{% endif %}
+
+<!-- ACTION BUTTONS -->
+<div style="margin-top:10px;">
+
+<a href="{% url 'students:edit_achievement' a.id %}" style="
+padding:8px 14px;
+background:#2196F3;
+color:white;
+text-decoration:none;
+border-radius:6px;
+font-size:14px;
+margin-right:8px;">
+Edit
+</a>
+
+<a href="{% url 'students:delete_achievement' a.id %}" style="
+padding:8px 14px;
+background:#f44336;
+color:white;
+text-decoration:none;
+border-radius:6px;
+font-size:14px;">
+Delete
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div style="
+text-align:center;
+padding:40px;
+background:white;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);">
+
+<p style="color:gray;">
+No achievements added yet
+</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+</body>
+</html>

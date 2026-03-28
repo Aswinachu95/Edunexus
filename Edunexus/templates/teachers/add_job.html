@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edunexus</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+}
+
+.page{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#dfe9f3,#ffffff);
+flex-direction:column;
+padding:30px;
+}
+
+.form-card{
+width:520px;
+background:white;
+padding:35px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+.form-title{
+text-align:center;
+margin-bottom:25px;
+}
+
+label{
+font-weight:bold;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin:8px 0 15px 0;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+}
+
+textarea{
+height:90px;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+background: linear-gradient(135deg, #e600ff, #9900cc);
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:15px;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+.back-link{
+display:block;
+text-align:center;
+margin-top:18px;
+text-decoration:none;
+color:#333;
+font-size:14px;
+}
+
+.message{
+padding:10px;
+margin-bottom:20px;
+background:#f8d7da;
+color:#721c24;
+border-radius:5px;
+width:520px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+{% include "components/teacher_navbar.html" %}
+
+<div class="page">
+
+{% if messages %}
+{% for message in messages %}
+<div class="message">
+{{ message }}
+</div>
+{% endfor %}
+{% endif %}
+
+<div class="form-card">
+
+<h2 class="form-title">Post Job Opening</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Company Name</label>
+<input type="text" name="company" required>
+
+<label>Role</label>
+<input type="text" name="role" required>
+
+<label>Location</label>
+<input type="text" name="location" required>
+
+<label>Salary</label>
+<input type="text" name="salary">
+
+<label>Description</label>
+<textarea name="description"></textarea>
+
+<label>Application Deadline</label>
+<input type="date" name="deadline">
+
+<label>Registration Link</label>
+<input type="text" name="registration_link">
+
+<button type="submit">Post Job</button>
+
+</form>
+
+<a href="{% url 'teachers:teacher_dashboard' %}" class="back-link">
+Back to Dashboard
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

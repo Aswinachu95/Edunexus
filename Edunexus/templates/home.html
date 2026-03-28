@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduNexus</title>
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#f5f7fb;
+color:#333;
+}
+
+.navbar{
+background:linear-gradient(135deg,#e600ff,#9900cc);
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+}
+
+.nav-buttons button{
+margin-left:10px;
+padding:8px 15px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-weight:500;
+}
+
+.login-btn{
+background:white;
+color:#9900cc;
+}
+
+.register-btn{
+background:#ff5722;
+color:white;
+}
+
+/* HERO SECTION */
+
+.hero{
+text-align:center;
+padding:80px 20px;
+background:linear-gradient(135deg,#eef1ff,#ffffff);
+}
+
+.hero h1{
+font-size:40px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:18px;
+color:#555;
+max-width:700px;
+margin:auto;
+}
+
+/* ROLE CARDS */
+
+.roles{
+display:flex;
+justify-content:center;
+gap:30px;
+padding:60px 20px;
+flex-wrap:wrap;
+}
+
+.role-card{
+width:260px;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 6px 18px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.3s;
+}
+
+.role-card:hover{
+transform:translateY(-5px);
+}
+
+.role-card h3{
+margin-bottom:10px;
+}
+
+.role-card p{
+font-size:14px;
+color:#666;
+}
+
+/* LOGIN REGISTER SECTION */
+
+/* PORTAL ACCESS */
+
+.portal-access{
+display:flex;
+justify-content:center;
+gap:30px;
+padding:60px 20px;
+flex-wrap:wrap;
+}
+
+.access-card{
+width:320px;
+background:white;
+padding:35px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.12);
+text-align:center;
+}
+
+.access-card h3{
+margin-bottom:20px;
+}
+
+.access-card button{
+width:100%;
+padding:12px;
+background:linear-gradient(135deg,#e600ff,#9900cc);
+border:none;
+color:white;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.access-card button:hover{
+opacity:0.9;
+}
+
+select{
+width:100%;
+padding:12px;
+margin-bottom:20px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:15px;
+}
+
+/* FEATURES */
+
+.features{
+background:#ffffff;
+padding:60px 20px;
+text-align:center;
+}
+
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+max-width:1000px;
+margin:auto;
+}
+
+.feature{
+background:#f9f9ff;
+padding:25px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.feature h4{
+margin-bottom:10px;
+}
+
+/* FOOTER */
+
+.footer{
+text-align:center;
+padding:20px;
+background:#222;
+color:white;
+margin-top:50px;
+}
+
+</style>
+
+<script>
+function loginRedirect(){
+var role = document.getElementById("loginRole").value;
+if(role === "student"){
+window.location.href = "/login/";
+}
+
+if(role === "teacher"){
+window.location.href = "/teachers/login/";
+}
+
+if(role === "alumni"){
+window.location.href = "/alumni/login/";
+}
+}
+
+function registerRedirect(){
+var role = document.getElementById("registerRole").value;
+if(role === "student"){
+window.location.href = "/register/";
+}
+if(role === "teacher"){
+window.location.href = "/teachers/register/";
+}
+if(role === "alumni"){
+window.location.href = "/alumni/register/";
+}
+
+}
+
+</script>
+</head>
+<body>
+    <div class="navbar">
+<div class="logo">EduNexus</div>
+</div>
+
+<section class="hero">
+<h1>EduNexus</h1>
+<p>
+A unified platform connecting students, alumni, and placement officers
+to streamline job opportunities, career guidance, and campus placements.
+</p>
+</section>
+
+<section class="portal-access">
+<div class="access-card">
+<h3>Login</h3>
+<select id="loginRole">
+<option value="">Select Role</option>
+<option value="student">Student</option>
+<option value="teacher">Teacher</option>
+<option value="alumni">Alumni</option>
+</select>
+<button onclick="loginRedirect()">Login</button>
+</div>
+
+<div class="access-card">
+<h3>Register</h3>
+<select id="registerRole">
+<option value="">Select Role</option>
+<option value="student">Student</option>
+<option value="teacher">Teacher</option>
+<option value="alumni">Alumni</option>
+</select>
+<button onclick="registerRedirect()">Register</button>
+</div>
+</section>
+
+<section class="roles">
+<div class="role-card">
+<h3>Students</h3>
+<p>Apply for placement opportunities, track applications and view career guidance.</p>
+</div>
+
+<div class="role-card">
+<h3>Alumni</h3>
+<p>Share career experiences, mentorship and post job opportunities.</p>
+</div>
+
+<div class="role-card">
+<h3>Placement Cell</h3>
+<p>Manage placements, approve alumni jobs and track student placements.</p>
+</div>
+</section>
+
+<div class="footer">
+<p>© 2026 EduNexus Placement System</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edunexus</title>
+</head>
+
+<body>
+
+{% include "components/student_navbar.html" %}
+
+<div style="
+min-height:100vh;
+padding:40px;
+background:linear-gradient(135deg,#dfe9f3,#ffffff);
+font-family:Arial;">
+
+<h1 style="
+text-align:center;
+margin-bottom:30px;">
+Edit Achievement
+</h1>
+
+<div style="
+max-width:700px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.12);">
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<!-- TITLE -->
+<label style="
+font-weight:bold;
+display:block;
+margin-bottom:6px;">
+Title
+</label>
+
+<input type="text" name="title" value="{{ form.title.value }}" required
+style="
+width:100%;
+padding:10px;
+margin-bottom:15px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+">
+
+<!-- CURRENT IMAGE -->
+{% if form.instance.image %}
+<p style="margin-bottom:8px;"><strong>Current Image:</strong></p>
+
+<img src="{{ form.instance.image.url }}" style="
+width:200px;
+height:150px;
+object-fit:cover;
+border-radius:8px;
+margin-bottom:15px;
+">
+{% endif %}
+
+<!-- IMAGE UPLOAD -->
+<label style="
+font-weight:bold;
+display:block;
+margin-bottom:6px;">
+Change Image
+</label>
+
+<input type="file" name="image"
+style="
+width:100%;
+padding:8px;
+margin-bottom:15px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+">
+
+<!-- URL -->
+<label style="
+font-weight:bold;
+display:block;
+margin-bottom:6px;">
+Achievement URL
+</label>
+
+<input type="text" name="url" value="{{ form.url.value }}"
+style="
+width:100%;
+padding:10px;
+margin-bottom:20px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+">
+
+<!-- BUTTON -->
+<button type="submit" style="
+width:100%;
+padding:12px;
+background:linear-gradient(135deg,#e600ff,#9900cc);
+color:white;
+border:none;
+border-radius:8px;
+font-size:15px;
+font-weight:600;
+cursor:pointer;
+transition:0.2s;">
+Update Achievement
+</button>
+
+</form>
+
+<!-- BACK -->
+<a href="{% url 'students:my_achievements' %}" style="
+display:block;
+text-align:center;
+margin-top:15px;
+text-decoration:none;
+color:#333;">
+Back to My Achievements
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

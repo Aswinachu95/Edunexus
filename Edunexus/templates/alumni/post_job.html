@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post Job Opening</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#dfe9f3,#ffffff);
+}
+
+.page{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px;
+}
+
+.card{
+width:500px;
+background:white;
+padding:35px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.title{
+text-align:center;
+margin-bottom:25px;
+}
+
+label{
+display:block;
+font-weight:600;
+margin-top:10px;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin-top:6px;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+}
+
+textarea{
+height:90px;
+resize:none;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:20px;
+background:linear-gradient(135deg,#e600ff,#9900cc);
+color:white;
+border:none;
+border-radius:8px;
+font-size:15px;
+font-weight:600;
+cursor:pointer;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+.back{
+display:block;
+text-align:center;
+margin-top:15px;
+text-decoration:none;
+color:#333;
+}
+
+</style>
+
+</head>
+
+<body>
+{% include "components/alumni_navbar.html" %}
+
+<div class="page">
+
+<div class="card">
+
+<h2 class="title">Post Job Opening</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Company Name</label>
+<input type="text" name="company" required>
+
+<label>Role</label>
+<input type="text" name="role" required>
+
+<label>Location</label>
+<input type="text" name="location" required>
+
+<label>Salary</label>
+<input type="text" name="salary">
+
+<label>Job Description</label>
+<textarea name="description" required></textarea>
+
+<label>Application Deadline</label>
+<input type="date" name="deadline" required>
+
+<button type="submit">
+Submit for Approval
+</button>
+
+</form>
+
+<a href="{% url 'alumni:alumni_dashboard' %}" class="back">
+Back to Dashboard
+</a>
+
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edunexus</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+}
+
+.page{
+    min-height:100vh;
+    padding:40px;
+    background:linear-gradient(135deg,#dfe9f3,#ffffff);
+}
+
+.title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:15px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+.student-name{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:5px;
+}
+
+.meta{
+    color:#555;
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+.status{
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:6px;
+    font-size:13px;
+    color:white;
+}
+
+.applied{ background:#757575; }
+.review{ background:#2196F3; }
+.shortlisted{ background:#ff9800; }
+.interview{ background:#9c27b0; }
+.selected{ background:#4CAF50; }
+.rejected{ background:#f44336; }
+
+.empty{
+    text-align:center;
+    padding:40px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    color:gray;
+}
+
+.back{
+    display:block;
+    text-align:center;
+    margin-top:25px;
+    text-decoration:none;
+    color:#333;
+}
+
+</style>
+</head>
+
+<body>
+{% include "components/teacher_navbar.html" %}
+
+<div class="page">
+
+<h1 class="title">
+Applications for {{ job.company_name }} - {{ job.role }}
+</h1>
+
+<div class="container">
+
+{% for app in applications %}
+
+<div class="card">
+
+<div class="student-name">
+{{ app.student.user.username }}
+</div>
+
+<div class="meta">
+Applied on {{ app.applied_at }}
+</div>
+
+<div class="status">
+Status: {{ app.status }}
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="empty">
+No students have applied yet
+</div>
+
+{% endfor %}
+
+</div>
+
+<a href="{% url 'teachers:teacher_dashboard' %}" class="back">
+Back to Dashboard
+</a>
+
+</div>
+
+</body>
+</html>

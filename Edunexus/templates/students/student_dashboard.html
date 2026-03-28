@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edunexus</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#f5f7fb;
+}
+
+/* NAVBAR */
+.navbar{
+background: linear-gradient(135deg, #e600ff, #9900cc);
+color:white;
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.navbar h2{
+margin:0;
+font-weight:500;
+}
+
+.logout{
+background:#f44336;
+border:none;
+padding:8px 14px;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* LAYOUT */
+.container{
+display:flex;
+min-height:calc(100vh - 60px);
+}
+
+/* SIDEBAR */
+.sidebar{
+width:230px;
+background:white;
+box-shadow:2px 0 8px rgba(0,0,0,0.08);
+padding-top:20px;
+transition:0.3s;
+}
+
+.sidebar a{
+display:block;
+padding:14px 25px;
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+.sidebar a:hover{
+background:#eef1ff;
+}
+
+/* MAIN */
+.main{
+flex:1;
+padding:30px;
+overflow:auto;
+}
+
+/* PROFILE */
+.profile-card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+margin-bottom:25px;
+}
+
+.profile-row{
+display:flex;
+justify-content:space-between;
+padding:6px 0;
+}
+
+/* CARDS */
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+margin-bottom:25px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card h3{
+margin:0;
+font-size:16px;
+color:#777;
+}
+
+.card p{
+font-size:26px;
+font-weight:bold;
+margin-top:10px;
+color:#1a237e;
+}
+
+/* JOBS */
+.jobs{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.job{
+border-bottom:1px solid #eee;
+padding:12px 0;
+}
+
+.job:last-child{
+border-bottom:none;
+}
+
+.apply-btn{
+background:#4CAF50;
+border:none;
+padding:7px 12px;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+/* TABLET */
+@media (max-width:992px){
+.cards{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+/* MOBILE */
+@media (max-width:768px){
+
+.container{
+flex-direction:column;
+}
+
+/* Sidebar becomes top menu */
+.sidebar{
+width:100%;
+display:flex;
+overflow-x:auto;
+white-space:nowrap;
+}
+
+.sidebar a{
+display:inline-block;
+padding:12px 15px;
+}
+
+/* Profile stack */
+.profile-row{
+flex-direction:column;
+gap:3px;
+}
+
+.cards{
+grid-template-columns:1fr;
+}
+
+.main{
+padding:20px;
+}
+
+}
+
+/* SMALL MOBILE */
+@media (max-width:480px){
+
+.navbar{
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
+}
+
+.logout{
+width:100%;
+}
+
+}
+
+</style>
+
+<script>
+
+function openJobs(){
+window.location.href = "{% url 'students:job_list' %}";
+}
+
+function logout(){
+window.location.href = "{% url 'students:student_logout' %}";
+}
+
+</script>
+</head>
+
+<body>
+
+<div class="navbar">
+<h2>EduNexus Student Portal</h2>
+<div>
+Welcome, {{ request.user.username }}
+<button class="logout" onclick="logout()">Logout</button>
+</div>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+    <a href="#" onclick="openJobs()">Placement Opportunities</a>
+    <a href="{% url 'students:my_applications' %}">My Applications</a>
+    <a href="{% url 'students:add_achievement' %}">Add Achievements</a>
+    <a href="{% url 'students:my_achievements' %}">My Achievements</a>
+    <a href="{% url 'students:view_events' %}">View Events</a>
+    <a href="{% url 'students:view_announcements' %}">View Announcements</a>
+    <a href="{% url 'students:career_guidance' %}">Career Guidance</a>
+</div>
+
+<div class="main">
+
+{% if messages %}
+{% for message in messages %}
+<div style="padding:10px;margin:10px 0;background:#f8d7da;color:#721c24;border-radius:5px;">
+{{ message }}
+</div>
+{% endfor %}
+{% endif %}
+
+<div class="profile-card">
+
+<h3>Student Profile</h3>
+
+<div class="profile-row">
+<span>Roll No</span>
+<span>{{ student.register_number }}</span>
+</div>
+
+<div class="profile-row">
+<span>Department</span>
+<span>{{ student.department.name }}</span>
+</div>
+
+<div class="profile-row">
+<span>Course</span>
+<span>{{ student.course.name }}</span>
+</div>
+
+<div class="profile-row">
+<span>Year</span>
+<span>{{ student.year }}</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

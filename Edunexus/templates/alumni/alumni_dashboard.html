@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edunexus</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#f5f7fb;
+}
+
+/* NAVBAR */
+
+.navbar{
+background: linear-gradient(135deg, #e600ff, #9900cc);
+color:white;
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.navbar h2{
+margin:0;
+font-weight:500;
+}
+
+.logout{
+background:#f44336;
+border:none;
+padding:8px 14px;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* LAYOUT */
+
+.container{
+display:flex;
+min-height:calc(100vh - 60px);
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:230px;
+background:white;
+box-shadow:2px 0 8px rgba(0,0,0,0.08);
+padding-top:20px;
+}
+
+.sidebar a{
+display:block;
+padding:14px 25px;
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+.sidebar a:hover{
+background:#eef1ff;
+}
+
+/* MAIN */
+
+.main{
+flex:1;
+padding:30px;
+overflow:auto;
+}
+
+/* PROFILE STYLE */
+
+.main h2{
+margin-top:0;
+}
+
+.main p{
+margin:10px 0;
+}
+
+/* MESSAGE */
+
+.message{
+padding:10px;
+margin:15px 30px;
+background:#f8d7da;
+color:#721c24;
+border-radius:5px;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+/* TABLET */
+@media (max-width:992px){
+}
+
+/* MOBILE */
+@media (max-width:768px){
+
+.container{
+flex-direction:column;
+}
+
+/* Sidebar becomes horizontal */
+.sidebar{
+width:100%;
+display:flex;
+overflow-x:auto;
+white-space:nowrap;
+}
+
+.sidebar a{
+display:inline-block;
+padding:12px 15px;
+}
+
+/* Main spacing */
+.main{
+padding:20px;
+}
+
+}
+
+/* SMALL MOBILE */
+@media (max-width:480px){
+
+.navbar{
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
+}
+
+.logout{
+width:100%;
+}
+
+.message{
+margin:10px;
+}
+
+}
+
+</style>
+
+<script>
+function openJobs(){
+window.location.href = "{% url 'students:job_list' %}";
+}
+
+function logout(){
+window.location.href = "{% url 'students:student_logout' %}";
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="navbar">
+<h2>EduNexus Alumni Portal</h2>
+<div>
+Welcome, {{ request.user.username }}
+<button class="logout" onclick="logout()">Logout</button>
+</div>
+</div>
+
+{% if messages %}
+{% for message in messages %}
+<div class="message">
+{{ message }}
+</div>
+{% endfor %}
+{% endif %}
+
+<div class="container">
+
+<div class="sidebar">
+    <a href="{% url 'alumni:my_jobs' %}">My Jobs</a>
+    <a href="{% url 'alumni:post_job' %}">Post Job Opening</a>
+    <a href="{% url 'alumni:create_guidance_post' %}">Post Career Guidance</a>
+    <a href="{% url 'alumni:manage_guidance_posts' %}">Manage Career Guidance</a>
+</div>
+
+<div class="main">
+
+<h2>Welcome {{ alumni.full_name }}</h2>
+
+<p>Email: {{ alumni.email }}</p>
+
+<p>Phone: {{ alumni.phone_number }}</p>
+
+<p>
+LinkedIn:
+<a href="{{ alumni.linkedin_profile }}" target="_blank">
+{{ alumni.linkedin_profile }}
+</a>
+</p>
+
+</div>
+
+</div>
+
+</body>
+</html>

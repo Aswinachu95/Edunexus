@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edunexus</title>
+</head>
+<body>
+    {% include "components/alumni_navbar.html" %}
+
+<div style="
+min-height:100vh;
+padding:40px;
+background:linear-gradient(135deg,#dfe9f3,#ffffff);
+font-family:Arial;">
+
+<h2 style="text-align:center;margin-bottom:30px;">
+My Posted Jobs
+</h2>
+
+<div style="max-width:900px;margin:auto;">
+
+{% for job in jobs %}
+
+<div style="
+background:white;
+padding:25px;
+margin-bottom:20px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.12);
+">
+
+<h3>{{ job.company_name }}</h3>
+
+<p><strong>Role:</strong> {{ job.role }}</p>
+<p><strong>Location:</strong> {{ job.location }}</p>
+<p><strong>Status:</strong> 
+    {% if job.status == "Approved" %}
+<span style="color:green;font-weight:bold;">Approved</span>
+
+{% elif job.status == "Pending" %}
+<span style="color:orange;font-weight:bold;">Pending</span>
+
+{% else %}
+<span style="color:red;font-weight:bold;">Rejected</span>
+{% endif %}
+</p>
+
+<div style="margin-top:10px;">
+
+<a href="{% url 'alumni:edit_job' job.id %}" style="
+padding:8px 14px;
+background:#2196F3;
+color:white;
+text-decoration:none;
+border-radius:6px;
+margin-right:8px;">
+Edit
+</a>
+
+<a href="{% url 'alumni:delete_job' job.id %}" 
+onclick="return confirm('Are you sure?')"
+style="
+padding:8px 14px;
+background:#f44336;
+color:white;
+text-decoration:none;
+border-radius:6px;">
+Delete
+</a>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div style="
+text-align:center;
+padding:40px;
+background:white;
+border-radius:10px;">
+<p>No jobs posted yet</p>
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+</body>
+</html>

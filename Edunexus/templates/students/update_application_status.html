@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Update Placement Status</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#dfe9f3,#ffffff);
+}
+
+.page{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+width:450px;
+background:white;
+padding:35px;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.title{
+text-align:center;
+margin-bottom:25px;
+}
+
+label{
+display:block;
+font-weight:500;
+margin-top:10px;
+}
+
+input, select{
+width:100%;
+padding:10px;
+margin-top:6px;
+border:1px solid #ddd;
+border-radius:8px;
+font-size:14px;
+}
+
+input[readonly]{
+background:#f5f5f5;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:20px;
+background:linear-gradient(135deg,#e600ff,#9900cc);
+color:white;
+border:none;
+border-radius:10px;
+font-size:15px;
+font-weight:600;
+cursor:pointer;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+.back{
+display:block;
+text-align:center;
+margin-top:15px;
+text-decoration:none;
+color:#333;
+}
+
+</style>
+
+</head>
+
+<body>
+{% include "components/student_navbar.html" %}
+<div class="page">
+
+    {% if messages %}
+{% for message in messages %}
+<div style="padding:10px;margin:10px 0;background:#f8d7da;color:#721c24;border-radius:5px;">
+{{ message }}
+</div>
+{% endfor %}
+{% endif %}
+
+<div class="card">
+
+<h2 class="title">Update Placement Status</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Company</label>
+<input type="text" value="{{ company }}" readonly
+style="
+width:100%;
+padding:10px;
+border-radius:6px;
+border:1px solid #ccc;
+margin-bottom:15px;
+">
+
+<label>Role</label>
+<input type="text" value="{{ role }}" readonly
+style="
+width:100%;
+padding:10px;
+border-radius:6px;
+border:1px solid #ccc;
+margin-bottom:15px;
+">
+
+<label>Status</label>
+
+<select name="status">
+
+<option value="Applied">Applied</option>
+<option value="Under Review">Under Review</option>
+<option value="Shortlisted">Shortlisted</option>
+<option value="Interview Scheduled">Interview Scheduled</option>
+<option value="Interview Completed">Interview Completed</option>
+<option value="Selected">Selected</option>
+<option value="Offer Released">Offer Released</option>
+<option value="Offer Accepted">Offer Accepted</option>
+<option value="Rejected">Rejected</option>
+
+</select>
+
+<button type="submit">
+Update Placement
+</button>
+
+</form>
+
+<a href="{% url 'students:my_applications' %}" class="back">
+Back to Applications
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

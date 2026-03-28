@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edunexus</title>
+</head>
+
+<body>
+
+<div class="navbar">
+
+<h2 class="logo">EduNexus Alumni Portal</h2>
+
+<!-- MENU BUTTON (MOBILE) -->
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<div class="nav-links" id="navLinks">
+    <a href="{% url 'alumni:alumni_dashboard' %}">Dashboard</a>
+    <a href="{% url 'alumni:post_job' %}">Post Job</a>
+    <a href="{% url 'alumni:create_guidance_post' %}">Career Guidance</a>
+    <a href="{% url 'alumni:manage_guidance_posts' %}">Manage Posts</a>
+</div>
+
+<div class="nav-right">
+<span>Welcome, {{ request.user.username }}</span>
+
+<a href="{% url 'alumni:alumni_logout' %}">
+<button class="logout">Logout</button>
+</a>
+
+</div>
+
+</div>
+
+<style>
+
+/* GLOBAL */
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+/* NAVBAR */
+.navbar{
+background: linear-gradient(135deg,#e600ff,#9900cc);
+color:white;
+padding:18px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+/* LOGO */
+.logo{
+margin:0;
+font-size:24px;
+font-weight:600;
+}
+
+/* NAV LINKS */
+.nav-links{
+display:flex;
+gap:25px;
+align-items:center;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+font-size:14px;
+font-weight:500;
+transition:0.2s;
+}
+
+.nav-links a:hover{
+opacity:0.8;
+}
+
+/* RIGHT SIDE */
+.nav-right{
+display:flex;
+align-items:center;
+gap:15px;
+font-size:14px;
+}
+
+/* LOGOUT */
+.logout{
+background:#f44336;
+border:none;
+padding:8px 16px;
+color:white;
+border-radius:6px;
+cursor:pointer;
+font-size:14px;
+}
+
+.logout:hover{
+background:#d32f2f;
+}
+
+/* MOBILE MENU BUTTON */
+.menu-toggle{
+display:none;
+font-size:26px;
+cursor:pointer;
+}
+
+/* 🔥 RESPONSIVE DESIGN */
+@media (max-width: 768px){
+
+.navbar{
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
+}
+
+/* SHOW MENU BUTTON */
+.menu-toggle{
+display:block;
+position:absolute;
+right:20px;
+top:20px;
+}
+
+/* HIDE LINKS INITIALLY */
+.nav-links{
+display:none;
+flex-direction:column;
+width:100%;
+background:rgba(255,255,255,0.1);
+padding:10px;
+border-radius:8px;
+}
+
+/* SHOW WHEN ACTIVE */
+.nav-links.active{
+display:flex;
+}
+
+/* ALIGN RIGHT SECTION */
+.nav-right{
+width:100%;
+justify-content:space-between;
+}
+
+}
+
+</style>
+
+<script>
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

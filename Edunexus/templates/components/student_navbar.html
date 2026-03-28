@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edunexus</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#f5f7fb;
+}
+
+/* NAVBAR */
+.navbar{
+background: linear-gradient(135deg, #e600ff, #9900cc);
+color:white;
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+position:relative;
+}
+
+.navbar h2{
+margin:0;
+font-weight:500;
+}
+
+/* HAMBURGER */
+.hamburger{
+display:none;
+font-size:24px;
+cursor:pointer;
+}
+
+/* NAV LINKS */
+.nav-links{
+display:flex;
+gap:25px;
+align-items:center;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+font-size:14px;
+font-weight:500;
+}
+
+/* RIGHT */
+.nav-right{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logout{
+background:#f44336;
+border:none;
+padding:8px 14px;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* ---------------- MOBILE ---------------- */
+
+@media (max-width: 768px){
+
+.hamburger{
+display:block;
+}
+
+/* hide menu initially */
+.nav-links{
+display:none;
+flex-direction:column;
+width:100%;
+background: linear-gradient(135deg, #e600ff, #9900cc);
+margin-top:10px;
+padding:10px 0;
+border-radius:8px;
+}
+
+/* active menu */
+.nav-links.active{
+display:flex;
+}
+
+.nav-links a{
+padding:10px 20px;
+width:100%;
+}
+
+.nav-right{
+width:100%;
+justify-content:space-between;
+margin-top:10px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<h2>EduNexus Student Portal</h2>
+
+<!-- HAMBURGER -->
+<div class="hamburger" onclick="toggleMenu()">☰</div>
+
+<!-- NAV LINKS -->
+<div class="nav-links" id="navMenu">
+    <a href="{% url 'students:student_dashboard' %}">Dashboard</a>
+    <a href="{% url 'students:job_list' %}">Jobs</a>
+    <a href="{% url 'students:my_applications' %}">Applications</a>
+    <a href="{% url 'students:view_events' %}">Events</a>
+    <a href="{% url 'students:career_guidance' %}">Guidance</a>
+</div>
+
+<!-- RIGHT -->
+<div class="nav-right">
+Welcome, {{ request.user.username }}
+<button class="logout" onclick="logout()">Logout</button>
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+    document.getElementById("navMenu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
